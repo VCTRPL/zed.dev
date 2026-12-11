@@ -78,7 +78,7 @@ export default function About() {
           </div>
           <div className="absolute inset-x-6 bottom-6 flex items-center justify-between">
             <span className="mono text-[12px] uppercase tracking-[.16em] text-white/80">zed.dev</span>
-            <span className="mono text-[12px] uppercase tracking-[.16em] text-white/80">Est. 2026 · BH</span>
+            <span className="mono text-[12px] uppercase tracking-[.16em] text-white/80">Est. 2026 · Betim</span>
           </div>
         </div>
       </div>

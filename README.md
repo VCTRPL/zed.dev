@@ -1,6 +1,6 @@
 # zed.dev
 
-Site do zed.dev, estúdio de desenvolvimento web de Victor Paula em Belo Horizonte.
+Site do zed.dev, estúdio de desenvolvimento web de Victor Paula em Betim.
 
 Vite + React 19 + Tailwind CSS 4, com three.js carregado sob demanda para a cena 3D.
 

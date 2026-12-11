@@ -3,7 +3,7 @@
 
 const pt = {
   meta: {
-    title: "zed.dev: sites e sistemas web feitos em Belo Horizonte",
+    title: "zed.dev: sites e sistemas web feitos em Betim",
     description:
       "Victor Paula desenha e programa sites, landing pages e sistemas em React e Next.js, do primeiro layout ao deploy.",
     ogDescription: "Sites, landing pages e sistemas em React e Next.js, do layout ao deploy.",
@@ -27,7 +27,7 @@ const pt = {
       ["2", "sites no ar"],
       ["3D", "em Three.js e WebGL"],
       ["12", "tecnologias"],
-      ["BH", "Belo Horizonte, MG"],
+      ["MG", "Betim, Minas Gerais"],
     ],
     prev: "Projeto anterior",
     next: "Próximo projeto",
@@ -35,7 +35,7 @@ const pt = {
     liveSuffix: "no ar",
     conceptSuffix: "conceito",
     title: ["Sites e sistemas, do Figma ao ", "deploy", "."],
-    sub: "Estúdio de desenvolvimento web em Belo Horizonte. React, Next.js e TypeScript, do primeiro layout ao site no ar.",
+    sub: "Estúdio de desenvolvimento web em Betim. React, Next.js e TypeScript, do primeiro layout ao site no ar.",
     cta: "Pedir um orçamento",
     secondary: "Ver os projetos",
     orb: "Ver os projetos",
@@ -112,14 +112,14 @@ const pt = {
     p1: [
       "Sou ",
       "Victor Reis Silva de Paula",
-      ", desenvolvedor web em Belo Horizonte e o responsável pelo zed.dev. Curso Engenharia de Software na PUC Minas e levo o que aprendo para sites feitos para trazer clientes: páginas rápidas, sistemas sob medida e experiências em 3D que fazem a marca ser lembrada.",
+      ", desenvolvedor web em Betim e o responsável pelo zed.dev. Curso Engenharia de Software na PUC Minas e levo o que aprendo para sites feitos para trazer clientes: páginas rápidas, sistemas sob medida e experiências em 3D que fazem a marca ser lembrada.",
     ],
     p2: "No zed.dev você fala direto comigo, do primeiro esboço ao site no ar. Desenho as telas no Figma, programo em React, Next.js e TypeScript e publico no domínio que você escolher. Quem atende é quem constrói.",
-    p3: "Falo inglês fluente, então estudo direto na documentação original e acompanho as ferramentas novas assim que saem. O primeiro cliente foi a XCAR Veículos, em Betim.",
+    p3: "Falo inglês fluente, então estudo direto na documentação original e acompanho as ferramentas novas assim que saem. O primeiro cliente foi a XCAR Veículos, aqui mesmo em Betim.",
     facts: [
       ["Nome", "Victor Reis Silva de Paula"],
       ["Formação", "Engenharia de Software, PUC Minas"],
-      ["Base", "Belo Horizonte, MG"],
+      ["Base", "Betim, MG"],
       ["Idiomas", "Português e inglês fluente"],
     ],
     promises: [
@@ -154,7 +154,7 @@ const pt = {
   footer: {
     columns: ["Projetos", "Estúdio", "Contato"],
     studio: ["Serviços", "Processo", "Orçamento"],
-    meta: "©2026 · Belo Horizonte, MG",
+    meta: "©2026 · Betim, MG",
     top: "Voltar ao topo ↑",
   },
 };
@@ -185,7 +185,7 @@ const en = {
       ["2", "live sites"],
       ["3D", "in Three.js and WebGL"],
       ["12", "technologies"],
-      ["BR", "Belo Horizonte, Brazil"],
+      ["BR", "Betim, Brazil"],
     ],
     prev: "Previous project",
     next: "Next project",
@@ -193,7 +193,7 @@ const en = {
     liveSuffix: "is live",
     conceptSuffix: "concept",
     title: ["Websites and web apps, from Figma to ", "launch", "."],
-    sub: "A web development studio in Belo Horizonte, Brazil. React, Next.js and TypeScript, from the first layout to a live site.",
+    sub: "A web development studio in Betim, Brazil. React, Next.js and TypeScript, from the first layout to a live site.",
     cta: "Get a quote",
     secondary: "See the work",
     orb: "See the work",
@@ -270,14 +270,14 @@ const en = {
     p1: [
       "I'm ",
       "Victor Reis Silva de Paula",
-      ", a web developer in Belo Horizonte, Brazil, and the person behind zed.dev. I study Software Engineering at PUC Minas and put what I learn into sites built to bring in customers: fast pages, custom systems and 3D experiences that make a brand memorable.",
+      ", a web developer in Betim, Brazil, and the person behind zed.dev. I study Software Engineering at PUC Minas and put what I learn into sites built to bring in customers: fast pages, custom systems and 3D experiences that make a brand memorable.",
     ],
     p2: "At zed.dev you talk directly to me, from the first sketch to the live site. I design the screens in Figma, code them in React, Next.js and TypeScript, and launch on the domain you choose. The person who answers is the person who builds.",
-    p3: "I speak fluent English, so I learn straight from the original documentation and pick up new tools as soon as they ship. My first client was XCAR Veículos, in Betim.",
+    p3: "I speak fluent English, so I learn straight from the original documentation and pick up new tools as soon as they ship. My first client was XCAR Veículos, right here in Betim.",
     facts: [
       ["Name", "Victor Reis Silva de Paula"],
       ["Education", "Software Engineering, PUC Minas"],
-      ["Based in", "Belo Horizonte, Brazil"],
+      ["Based in", "Betim, Brazil"],
       ["Languages", "Portuguese and fluent English"],
     ],
     promises: [
@@ -312,7 +312,7 @@ const en = {
   footer: {
     columns: ["Work", "Studio", "Contact"],
     studio: ["Services", "Process", "Quote"],
-    meta: "©2026 · Belo Horizonte, Brazil",
+    meta: "©2026 · Betim, Brazil",
     top: "Back to top ↑",
   },
 };
