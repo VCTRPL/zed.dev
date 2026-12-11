@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import "./glass-folder.css";
 import { catchLight } from "../lib/light";
+import { useT } from "../i18n";
 
 // Geometry of the folder, in its own 340 × 272 coordinate space.
 const W = 340;
@@ -25,7 +26,6 @@ const FRONT_PATH =
   (FRONT_H - 22) +
   "Z";
 
-const countLabel = (n) => n + (n === 1 ? " arquivo" : " arquivos");
 
 // Small deterministic PRNG so each sheet keeps the same jitter between renders.
 function prng(seed) {
@@ -68,6 +68,8 @@ export default function GlassFolder({
   appearDelay = 0,
   className,
 }) {
+  const f = useT().folder;
+  const countLabel = f.files;
   const uid = useId().replace(/:/g, "");
   const rootRef = useRef(null);
   const filesRef = useRef(null);
@@ -178,7 +180,7 @@ export default function GlassFolder({
     if (menuOpen) menuRef.current?.querySelector("[role=menuitem]")?.focus();
   }, [menuOpen]);
 
-  const items = [{ label: open ? "Fechar pasta" : "Abrir pasta", onSelect: () => toggle(!open) }, ...menu];
+  const items = [{ label: open ? f.closeFolder : f.openFolder, onSelect: () => toggle(!open) }, ...menu];
 
   const onMenuKey = (e) => {
     const all = Array.from(menuRef.current?.querySelectorAll("[role=menuitem]") ?? []);
@@ -278,7 +280,7 @@ export default function GlassFolder({
               type="button"
               className="gf-hit"
               aria-expanded={open}
-              aria-label={(open ? "Fechar " : "Abrir ") + label + (status ? ", " + status : "") + ", " + countLabel(files.length)}
+              aria-label={(open ? f.close : f.open) + label + (status ? ", " + status : "") + ", " + countLabel(files.length)}
               onClick={() => {
                 setMenuOpen(false);
                 toggle(!open);
@@ -290,7 +292,7 @@ export default function GlassFolder({
             </div>
           </div>
 
-          <div ref={filesRef} className="gf-files" role="list" aria-label={"Conteúdo de " + label}>
+          <div ref={filesRef} className="gf-files" role="list" aria-label={f.contents + label}>
             {shown.map((file, i) => {
               const rand = prng(hashString(file.name) + first + i);
               const style = {
@@ -329,7 +331,7 @@ export default function GlassFolder({
                 ref={keyRef}
                 type="button"
                 className="gf-key gf-key--more"
-                aria-label={"Mais opções de " + label}
+                aria-label={f.more + label}
                 aria-haspopup="menu"
                 aria-expanded={menuOpen}
                 aria-controls={"gf-menu-" + uid}
@@ -345,7 +347,7 @@ export default function GlassFolder({
                 ref={menuRef}
                 id={"gf-menu-" + uid}
                 role="menu"
-                aria-label={"Opções de " + label}
+                aria-label={f.options + label}
                 className="gf-menu"
                 data-open={menuOpen || undefined}
                 onKeyDown={onMenuKey}

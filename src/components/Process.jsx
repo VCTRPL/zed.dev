@@ -1,8 +1,10 @@
 import LightField from "./LightField";
 import { SectionTitle } from "./Section";
 import { steps, trackPointer } from "../data/site";
+import { useT } from "../i18n";
 
 export default function Process() {
+  const p = useT().process;
   return (
     <section id="processo" className="relative isolate scroll-mt-20 overflow-clip py-24 md:py-36" aria-labelledby="processo-h">
       <div className="horizon" />
@@ -14,18 +16,18 @@ export default function Process() {
       <div className="mx-auto max-w-[1320px] px-5 md:px-8">
         <SectionTitle
           id="processo-h"
-          eyebrow="Processo"
-          sub="Uma pessoa cuida do projeto inteiro. Você fala direto com quem desenha as telas e escreve o código."
+          eyebrow={p.eyebrow}
+          sub={p.sub}
           className="mx-auto max-w-[900px] text-center [&_h2]:mx-auto [&_p]:mx-auto"
         >
-          Do primeiro traço ao site <em className="hot italic">no ar</em>.
+          {p.title[0]}<em className="hot italic">{p.title[1]}</em>{p.title[2]}
         </SectionTitle>
 
         <div aria-hidden="true" className="relative mt-16 hidden h-px lg:mt-24 lg:block">
           <div className="flowline" />
           <div className="absolute inset-x-0 -top-[5px] grid grid-cols-4 gap-5">
             {steps.map((s) => (
-              <span key={s.title} className="node mx-auto" />
+              <span key={s.icon} className="node mx-auto" />
             ))}
           </div>
         </div>
@@ -33,7 +35,7 @@ export default function Process() {
         <ol className="relative mt-16 grid gap-4 sm:grid-cols-2 md:mt-24 lg:mt-8 lg:grid-cols-4 lg:gap-5">
           {steps.map((s, i) => (
             <li
-              key={s.title}
+              key={s.icon}
               onPointerMove={trackPointer}
               className="reveal stack-card glass glass-still card-lit lift relative rounded-[24px] p-6 md:p-7"
               style={{ "--i": i }}
@@ -44,8 +46,8 @@ export default function Process() {
                 </span>
                 <span className="serif text-[40px] leading-none text-white/25">0{i + 1}</span>
               </div>
-              <h3 className="mt-10 text-[21px] font-medium text-white">{s.title}</h3>
-              <p className="mt-2 text-[15px] leading-[1.55] text-[var(--zed-ink)]/75">{s.line}</p>
+              <h3 className="mt-10 text-[21px] font-medium text-white">{p.steps[i][0]}</h3>
+              <p className="mt-2 text-[15px] leading-[1.55] text-[var(--zed-ink)]/75">{p.steps[i][1]}</p>
             </li>
           ))}
         </ol>

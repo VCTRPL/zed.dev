@@ -2,21 +2,16 @@ import { useState } from "react";
 import { SectionTitle } from "./Section";
 import { Arrow } from "./icons";
 import { links, trackPointer } from "../data/site";
-
-const MESSAGES = {
-  nome: "Escreva seu nome.",
-  email: "Escreva um e-mail com @, como nome@empresa.com.br.",
-  tipo: "Escreva o tipo de projeto, como site, loja ou sistema.",
-  mensagem: "Conte em uma frase o que o projeto precisa fazer.",
-};
-
-const channels = [
-  ["WhatsApp", "Conversar agora", links.whatsapp],
-  ["LinkedIn", "Ver o perfil", links.linkedin],
-  ["GitHub", "Ver o código", links.github],
-];
+import { useT } from "../i18n";
 
 export default function Quote() {
+  const q = useT().quote;
+  const MESSAGES = q.errors;
+  const channels = [
+    ["WhatsApp", q.channels[0], links.whatsapp],
+    ["LinkedIn", q.channels[1], links.linkedin],
+    ["GitHub", q.channels[2], links.github],
+  ];
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("");
 
@@ -32,13 +27,13 @@ export default function Quote() {
 
     const missing = Object.keys(next);
     if (missing.length) {
-      setStatus(missing.length === 1 ? "Falta 1 campo." : `Faltam ${missing.length} campos.`);
+      setStatus(q.missing(missing.length));
       document.getElementById("f-" + missing[0])?.focus();
       return;
     }
-    setStatus("Abrindo o seu aplicativo de e-mail com o pedido pronto.");
-    const body = `Nome: ${data.nome}\nE-mail: ${data.email}\nTipo de projeto: ${data.tipo}\n\n${data.mensagem}`;
-    window.location.href = `mailto:${links.email}?subject=${encodeURIComponent("Orçamento: " + data.tipo)}&body=${encodeURIComponent(body)}`;
+    setStatus(q.opening);
+    const body = `${q.mail.name}: ${data.nome}\n${q.mail.email}: ${data.email}\n${q.mail.type}: ${data.tipo}\n\n${data.mensagem}`;
+    window.location.href = `mailto:${links.email}?subject=${encodeURIComponent(q.mail.subject + data.tipo)}&body=${encodeURIComponent(body)}`;
   };
 
   const fieldClass = (name) =>
@@ -78,10 +73,10 @@ export default function Quote() {
         <div>
           <SectionTitle
             id="orcamento-h"
-            eyebrow="Orçamento"
-            sub="Você recebe uma proposta com escopo, prazo e preço. Se preferir conversar antes, me chame em um destes canais."
+            eyebrow={q.eyebrow}
+            sub={q.sub}
           >
-            Conte o que você <em className="hot italic">precisa</em>.
+            {q.title[0]}<em className="hot italic">{q.title[1]}</em>{q.title[2]}
           </SectionTitle>
           <ul className="mt-10 grid gap-2.5">
             {channels.map(([name, action, href]) => (
@@ -111,31 +106,31 @@ export default function Quote() {
           className="glass card-lit grid gap-5 self-start rounded-[28px] p-6 md:p-9 lg:col-start-3"
         >
           <div className="flex items-center justify-between">
-            <span className="eyebrow">Pedido de orçamento</span>
-            <span className="mono text-[12px] text-[var(--zed-ink)]/60">4 campos</span>
+            <span className="eyebrow">{q.form}</span>
+            <span className="mono text-[12px] text-[var(--zed-ink)]/60">{q.count}</span>
           </div>
-          {Field("nome", "Nome", <input {...fieldProps("nome")} autoComplete="name" className={fieldClass("nome") + " h-12"} />)}
+          {Field("nome", q.name, <input {...fieldProps("nome")} autoComplete="name" className={fieldClass("nome") + " h-12"} />)}
           {Field(
             "email",
-            "E-mail",
+            q.email,
             <input {...fieldProps("email")} type="email" inputMode="email" autoComplete="email" className={fieldClass("email") + " h-12"} />,
           )}
           {Field(
             "tipo",
-            "Tipo de projeto",
+            q.type,
             <input
               {...fieldProps("tipo")}
               autoComplete="off"
-              placeholder="Site, loja, sistema…"
+              placeholder={q.typeHint}
               className={fieldClass("tipo") + " h-12 placeholder:text-white/30"}
             />,
           )}
-          {Field("mensagem", "Sobre o projeto", <textarea {...fieldProps("mensagem")} rows={5} className={fieldClass("mensagem") + " resize-y py-3"} />)}
+          {Field("mensagem", q.message, <textarea {...fieldProps("mensagem")} rows={5} className={fieldClass("mensagem") + " resize-y py-3"} />)}
           <button
             type="submit"
             className="press btn-primary mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium"
           >
-            Pedir um orçamento <Arrow />
+            {q.submit} <Arrow />
           </button>
           <p role="status" className="min-h-[1.5em] text-[14px] text-[var(--zed-muted)]">
             {status}

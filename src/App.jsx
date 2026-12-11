@@ -8,6 +8,7 @@ import Quote from "./components/Quote";
 import HalftoneFooter from "./components/HalftoneFooter";
 import LiquidGlassDefs from "./components/LiquidGlassDefs";
 import { links } from "./data/site";
+import { useT } from "./i18n";
 
 // Reveal blocks as they enter the viewport. Time-based (not tied to the scroll
 // position) so it reads on desktop too, where a wheel step jumps far; blocks
@@ -35,25 +36,25 @@ function useReveal() {
   }, []);
 }
 
-const footerColumns = [
+const footerColumns = (t) => [
   {
-    title: "Projetos",
+    title: t.footer.columns[0],
     links: [
       { label: "XCAR Veículos", href: "https://xcar-theta.vercel.app" },
       { label: "zed.dev", href: "#top" },
-      { label: "Portfólio 3D", href: "https://vctrpl.vercel.app" },
+      { label: t.projects[2].name, href: "https://vctrpl.vercel.app" },
     ],
   },
   {
-    title: "Estúdio",
+    title: t.footer.columns[1],
     links: [
-      { label: "Serviços", href: "#servicos" },
-      { label: "Processo", href: "#processo" },
-      { label: "Orçamento", href: "#orcamento" },
+      { label: t.footer.studio[0], href: "#servicos" },
+      { label: t.footer.studio[1], href: "#processo" },
+      { label: t.footer.studio[2], href: "#orcamento" },
     ],
   },
   {
-    title: "Contato",
+    title: t.footer.columns[2],
     links: [
       { label: "WhatsApp", href: links.whatsapp },
       { label: "LinkedIn", href: links.linkedin },
@@ -65,6 +66,7 @@ const footerColumns = [
 
 export default function App() {
   useReveal();
+  const t = useT();
 
   return (
     <>
@@ -74,7 +76,7 @@ export default function App() {
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-black"
       >
-        Pular para o conteúdo
+        {t.skip}
       </a>
       <Nav />
       <main id="conteudo">
@@ -95,8 +97,9 @@ export default function App() {
         <HalftoneFooter
           wordmark="ZED"
           label="zed.dev · Victor Paula"
-          meta="©2026 · Belo Horizonte, MG"
-          columns={footerColumns}
+          meta={t.footer.meta}
+          backToTopLabel={t.footer.top}
+          columns={footerColumns(t)}
           height="620px"
         />
       </div>

@@ -4,6 +4,7 @@ import GlassFolder from "./GlassFolder";
 import { Arrow, ZedMark } from "./icons";
 import { delay, projects } from "../data/site";
 import { catchLight } from "../lib/light";
+import { useT } from "../i18n";
 
 function Stat({ n, label, align = "left", wait }) {
   return (
@@ -30,6 +31,7 @@ function RoundButton({ dir, onClick, label }) {
 // The glass orb: a glint crosses it on hover, it sinks on press, and a click
 // sends a ripple out and a brief pulse through the light behind it.
 function OrbButton() {
+  const t = useT();
   const ref = useRef(null);
   const [ripples, setRipples] = useState([]);
   useEffect(() => catchLight(ref.current), []);
@@ -49,7 +51,7 @@ function OrbButton() {
     <a
       ref={ref}
       href="#projetos"
-      aria-label="Ver os projetos"
+      aria-label={t.hero.orb}
       className="orb"
       data-light=""
       onClick={onClick}
@@ -72,6 +74,7 @@ function OrbButton() {
 }
 
 function ProjectSlot({ p, i, active, onActive }) {
+  const t = useT();
   const ref = useRef(null);
   const [width, setWidth] = useState(320);
 
@@ -94,14 +97,14 @@ function ProjectSlot({ p, i, active, onActive }) {
         width={width}
         tone="dark"
         label={p.name}
-        meta={(p.concept ? "Conceito · " : "") + p.tag}
+        meta={(p.concept ? t.hero.concept : "") + p.tag}
         image={p.img}
         cover={p.cover}
         mark={p.mark}
         status={p.status}
         live={p.live}
         action="more"
-        menu={[{ label: "Abrir o site", onSelect: () => window.open(p.href, "_blank", "noopener") }]}
+        menu={[{ label: t.hero.openSite, onSelect: () => window.open(p.href, "_blank", "noopener") }]}
         files={p.files.map(([name, meta, image]) => ({ name, meta, image, href: p.href }))}
         appearDelay={i * 120}
       />
@@ -147,7 +150,15 @@ export default function Hero() {
   useRecede(heroRef);
   const [active, setActive] = useState(0);
   const step = (d) => setActive((v) => (v + d + projects.length) % projects.length);
-  const current = projects[active];
+  const t = useT();
+  const list = projects.map((p, i) => ({
+    ...p,
+    ...t.projects[i],
+    name: t.projects[i].name || p.name,
+    files: p.files.map((f, j) => [...t.projects[i].files[j], f[2]]),
+  }));
+  const current = list[active];
+  const [s1, s2, s3, s4] = t.hero.stats;
 
   return (
     <section id="top" className="relative isolate overflow-hidden" aria-labelledby="hero-h">
@@ -164,19 +175,19 @@ export default function Hero() {
             className="pointer-events-none absolute left-1/2 top-[18%] -z-10 h-[52%] w-[min(900px,100%)] -translate-x-1/2 bg-[radial-gradient(50%_50%_at_50%_50%,rgb(11_13_18/.62),rgb(11_13_18/.3)_55%,transparent_80%)]"
           />
           <div className="absolute left-0 top-40 hidden flex-col gap-10 text-left xl:flex">
-            <Stat n="4" label="projetos no ar" wait={420} />
-            <Stat n="3D" label="em Three.js e WebGL" wait={500} />
+            <Stat n={s1[0]} label={s1[1]} wait={420} />
+            <Stat n={s2[0]} label={s2[1]} wait={500} />
           </div>
           <div className="absolute right-0 top-40 hidden flex-col gap-10 xl:flex">
-            <Stat n="12" label="tecnologias" align="right" wait={460} />
-            <Stat n="BH" label="Belo Horizonte, MG" align="right" wait={540} />
+            <Stat n={s3[0]} label={s3[1]} align="right" wait={460} />
+            <Stat n={s4[0]} label={s4[1]} align="right" wait={540} />
           </div>
 
           <div className="enter absolute left-0 top-[60svh] hidden md:block" style={delay(600)}>
-            <RoundButton dir="left" onClick={() => step(-1)} label="Projeto anterior" />
+            <RoundButton dir="left" onClick={() => step(-1)} label={t.hero.prev} />
           </div>
           <div className="enter absolute right-0 top-[60svh] hidden md:block" style={delay(600)}>
-            <RoundButton dir="right" onClick={() => step(1)} label="Próximo projeto" />
+            <RoundButton dir="right" onClick={() => step(1)} label={t.hero.next} />
           </div>
 
           <a
@@ -185,9 +196,9 @@ export default function Hero() {
             style={delay(0)}
           >
             <span className="mono rounded-full bg-[var(--zed-orange)] px-2 py-0.5 text-[11px] font-medium uppercase tracking-[.08em] text-[var(--zed-black)]">
-              Novo
+              {t.hero.badge}
             </span>
-            <span aria-live="polite">{current.name} no ar</span>
+            <span aria-live="polite">{current.name} {current.live ? t.hero.liveSuffix : "· " + t.hero.conceptSuffix}</span>
             <Arrow className="text-[var(--zed-ink)]/60" />
           </a>
 
@@ -196,14 +207,14 @@ export default function Hero() {
             className="serif enter mt-[clamp(16px,3.4svh,32px)] max-w-[15ch] text-[54px] leading-[.98] text-white sm:text-[clamp(56px,9svh,76px)] lg:text-[clamp(64px,12svh,112px)]"
             style={delay(80)}
           >
-            Sites e sistemas, do Figma ao <em className="hot italic">deploy</em>.
+            {t.hero.title[0]}<em className="hot italic">{t.hero.title[1]}</em>{t.hero.title[2]}
           </h1>
 
           <p
             className="mono enter mt-[clamp(14px,3svh,28px)] max-w-[54ch] text-[13px] leading-[1.8] text-[var(--zed-ink)] [text-shadow:0_1px_12px_rgb(11_13_18/.9)] md:text-[14px] lg:max-w-[66ch]"
             style={delay(160)}
           >
-            Estúdio de desenvolvimento web em Belo Horizonte. React, Next.js e TypeScript, do primeiro layout ao site no ar.
+            {t.hero.sub}
           </p>
 
           <div
@@ -214,13 +225,13 @@ export default function Hero() {
               href="#orcamento"
               className="press btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium sm:w-auto"
             >
-              Pedir um orçamento <Arrow />
+              {t.hero.cta} <Arrow />
             </a>
             <a
               href="#projetos"
               className="press glass inline-flex h-12 w-full items-center justify-center rounded-full !bg-[#0b0d12]/55 px-7 text-[15px] font-medium hover:border-white/30 sm:w-auto"
             >
-              Ver os projetos
+              {t.hero.secondary}
             </a>
           </div>
 
@@ -231,20 +242,20 @@ export default function Hero() {
 
         <div id="projetos" className="relative scroll-mt-24 pb-24 pt-10 md:pb-32">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <span className="eyebrow">Projetos recentes</span>
+            <span className="eyebrow">{t.hero.recent}</span>
             <span className="mono text-[12px] text-[var(--zed-ink)]/60">
               0{active + 1} / 0{projects.length}
             </span>
           </div>
           <div className="desk relative rounded-[28px] border border-white/10 px-4 pb-8 pt-6 md:px-8">
             <div className="grid grid-cols-1 justify-items-center gap-x-6 gap-y-4 md:grid-cols-3">
-              {projects.map((p, i) => (
-                <ProjectSlot key={p.name} p={p} i={i} active={i === active} onActive={() => setActive(i)} />
+              {list.map((p, i) => (
+                <ProjectSlot key={p.href} p={p} i={i} active={i === active} onActive={() => setActive(i)} />
               ))}
             </div>
             <p className="mono mt-2 text-center text-[11px] uppercase tracking-[.14em] text-[var(--zed-ink)]/55">
-              <span className="hidden [@media(hover:hover)]:inline">Passe o mouse para espiar · clique para abrir</span>
-              <span className="[@media(hover:hover)]:hidden">Toque para abrir · toque num arquivo para ver o site</span>
+              <span className="hidden [@media(hover:hover)]:inline">{t.hero.hintHover}</span>
+              <span className="[@media(hover:hover)]:hidden">{t.hero.hintTouch}</span>
             </p>
           </div>
         </div>

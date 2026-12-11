@@ -1,31 +1,34 @@
 import { CardText, GlowCard, SectionTitle } from "./Section";
 import ZedScene from "./ZedScene";
 import { stack } from "../data/site";
+import { useT } from "../i18n";
 
 const k = "text-[#8fb0ff]";
 const fn = "text-[var(--zed-orange)]";
 
 function CodeSample() {
+  const c = useT().services.code;
   return (
     <pre
       aria-hidden="true"
       className="mono mx-7 mb-7 mt-auto overflow-hidden rounded-[14px] border border-white/10 bg-black/40 p-4 text-[11px] leading-[1.75] sm:p-5 sm:text-[12.5px] text-[var(--zed-ink)]/80 md:mx-8 md:mb-8"
     >
-      <span className="text-white/35">// api/estoque.ts</span>
+      <span className="text-white/35">{c.file}</span>
       {"\n"}
       <span className={k}>export async function</span> <span className="text-white">GET</span>() {"{"}
       {"\n  "}
-      <span className={k}>const</span> carros = <span className={k}>await</span> db.carro.<span className={fn}>findMany</span>({"{"}
-      {"\n    "}where: {"{"} vendido: <span className={fn}>false</span> {"}"},{"\n  "}
+      <span className={k}>const</span> {c.items} = <span className={k}>await</span> db.{c.model}.<span className={fn}>findMany</span>({"{"}
+      {"\n    "}where: {"{"} {c.sold}: <span className={fn}>false</span> {"}"},{"\n  "}
       {"})"}
       {"\n  "}
-      <span className={k}>return</span> Response.<span className={fn}>json</span>(carros){"\n"}
+      <span className={k}>return</span> Response.<span className={fn}>json</span>({c.items}){"\n"}
       {"}"}
     </pre>
   );
 }
 
 function FigmaSketch() {
+  const t = useT();
   return (
     <div aria-hidden="true" className="relative mx-7 mb-7 mt-auto h-[200px] md:mx-8 md:mb-8">
       <div className="absolute left-0 top-2 w-[62%]">
@@ -52,7 +55,7 @@ function FigmaSketch() {
               <path d="M1 1l11 5-5 1.5L5.5 13z" fill="#ffa463" />
             </svg>
             <span className="mono rounded bg-[var(--zed-orange)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--zed-black)]">
-              você
+              {t.services.you}
             </span>
           </span>
         </div>
@@ -62,6 +65,8 @@ function FigmaSketch() {
 }
 
 export default function Services() {
+  const t = useT();
+  const s = t.services;
   return (
     <section id="servicos" className="relative isolate scroll-mt-20 pb-16 pt-24 md:pb-24 md:pt-36" aria-labelledby="servicos-h">
       <div className="horizon" />
@@ -70,18 +75,18 @@ export default function Services() {
       <div className="mx-auto max-w-[1320px] px-5 md:px-8">
         <SectionTitle
           id="servicos-h"
-          eyebrow="Serviços"
-          sub="Do layout no Figma ao site publicado, feito pela mesma pessoa."
+          eyebrow={s.eyebrow}
+          sub={s.sub}
         >
-          Quatro serviços, um só <em className="hot italic">responsável</em>.
+          {s.title[0]}<em className="hot italic">{s.title[1]}</em>{s.title[2]}
         </SectionTitle>
 
         <div className="mt-14 grid grid-cols-1 gap-4 md:mt-20 md:grid-cols-12 md:gap-5">
           <GlowCard className="md:col-span-7" corner="tr">
             <CardText
               tool="Next.js"
-              title="Sites e landing pages"
-              line="Páginas rápidas e responsivas, com formulário ou WhatsApp para o cliente falar com você."
+              title={s.cards[0][0]}
+              line={s.cards[0][1]}
             />
             <div className="mt-auto px-7 md:px-8">
               <div className="overflow-hidden rounded-t-[14px] border border-b-0 border-white/15 bg-[#0e1117] shadow-[0_-20px_60px_-20px_rgb(47_107_255/.5)]">
@@ -90,7 +95,7 @@ export default function Services() {
                   <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[var(--zed-orange)]/80" />
                   <span className="mono mx-auto rounded-md bg-white/[.06] px-3 py-0.5 text-[11px] text-[var(--zed-ink)]/60">
-                    seusite.com.br
+                    {s.domain}
                   </span>
                 </div>
                 <img src="/work/xcar.webp" alt="" className="aspect-[16/8] w-full object-cover object-top" loading="lazy" />
@@ -99,15 +104,15 @@ export default function Services() {
           </GlowCard>
 
           <GlowCard className="md:col-span-5" corner="tl">
-            <CardText tool="Node.js" title="Sistemas e apps web" line="Catálogos, painéis e APIs REST ligados ao seu banco de dados." />
+            <CardText tool="Node.js" title={s.cards[1][0]} line={s.cards[1][1]} />
             <CodeSample />
           </GlowCard>
 
           <GlowCard className="md:col-span-5" corner="bl">
             <CardText
               tool="Figma"
-              title="Design de interface"
-              line="As telas desenhadas no Figma antes do código, para você aprovar."
+              title={s.cards[2][0]}
+              line={s.cards[2][1]}
             />
             <FigmaSketch />
           </GlowCard>
@@ -117,24 +122,24 @@ export default function Services() {
             <div className="pointer-events-none relative z-10 max-w-[340px]">
               <CardText
                 tool="Three.js"
-                title="Experiências em 3D"
-                line="Modelos interativos no navegador, como a logo girando da XCAR."
+                title={s.cards[3][0]}
+                line={s.cards[3][1]}
               />
             </div>
             <p className="mono pointer-events-none absolute bottom-6 left-7 z-10 flex items-center gap-2 text-[11px] uppercase tracking-[.14em] text-[var(--zed-ink)]/65 md:left-8">
               <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--zed-orange)]" />
-              <span className="sm:hidden">Arraste · toque</span>
-              <span className="hidden sm:inline">Arraste para girar · toque para pulsar</span>
+              <span className="sm:hidden">{s.dragShort}</span>
+              <span className="hidden sm:inline">{s.dragLong}</span>
             </p>
           </GlowCard>
         </div>
 
         <div className="mt-16 md:mt-24">
-          <p className="mono text-center text-[12px] uppercase tracking-[.16em] text-[var(--zed-ink)]/60">As ferramentas de todo dia</p>
+          <p className="mono text-center text-[12px] uppercase tracking-[.16em] text-[var(--zed-ink)]/60">{s.tools}</p>
           <div
             className="marquee mt-6 overflow-hidden"
             role="img"
-            aria-label="Tecnologias: React, Next.js, TypeScript, JavaScript, Three.js, Tailwind, Node.js, Java, Python, Figma, GitHub e Vercel"
+            aria-label={s.toolsLabel}
           >
             <div className="marquee__track" aria-hidden="true">
               {[...stack, ...stack].map(([label, icon, ink], i) => (

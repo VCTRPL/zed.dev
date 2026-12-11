@@ -1,6 +1,6 @@
 export const links = {
   whatsapp: "https://wa.me/5531997777135",
-  linkedin: "https://www.linkedin.com/in/victor-paula-3b6a603b3/",
+  linkedin: "https://www.linkedin.com/in/victor-paula",
   github: "https://github.com/VCTRPL",
   instagram: "https://www.instagram.com/victor3rp/",
   email: "victorreis200813@gmail.com",
@@ -62,8 +62,9 @@ export const projects = [
     ],
     alt: "Escritório 3D à noite com um computador dos anos 80 sobre a mesa",
     mark: "3D",
-    status: "No ar",
-    live: true,
+    status: "Conceito",
+    live: false,
+    concept: true,
     cover: {
       art: "/work/covers/portfolio.webp",
       artStyle: { width: 116, left: 168, top: 2, mixBlendMode: "normal" },

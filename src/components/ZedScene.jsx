@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { useT } from "../i18n";
 
 /**
  * The 3D zed mark. three.js is only downloaded when the card gets close to
  * the viewport; until then a glowing sphere stands in.
  */
 export default function ZedScene({ className = "" }) {
+  const sceneLabel = useT().services.scene;
   const boxRef = useRef(null);
   const canvasRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -43,7 +45,7 @@ export default function ZedScene({ className = "" }) {
       ref={boxRef}
       tabIndex={0}
       role="img"
-      aria-label="Símbolo do zed.dev em 3D. Arraste para girar; Enter ou toque para pulsar."
+      aria-label={sceneLabel}
       className={
         "cursor-grab touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--zed-orange)] " + className
       }
