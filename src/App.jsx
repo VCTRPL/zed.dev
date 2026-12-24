@@ -40,7 +40,7 @@ const footerColumns = (t) => [
   {
     title: t.footer.columns[0],
     links: [
-      { label: "XCAR Veículos", href: "https://xcar-theta.vercel.app" },
+      { label: "XCAR Veículos", href: "https://www.xcarbetim.com.br" },
       { label: "zed.dev", href: "#top" },
       { label: t.projects[2].name, href: "https://vctrpl.vercel.app" },
     ],

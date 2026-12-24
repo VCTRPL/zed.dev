@@ -25,7 +25,7 @@ export const projects = [
       art: "/work/covers/xcar.webp",
       artStyle: { width: 140, left: 178, top: 4 },
       base: "#0c0a0d", glow: "rgba(120, 10, 28, .75)", accent: "rgba(200, 206, 218, .5)" },
-    href: "https://xcar-theta.vercel.app",
+    href: "https://www.xcarbetim.com.br",
   },
   {
     name: "zed.dev",
