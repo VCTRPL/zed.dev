@@ -1,6 +1,6 @@
 export const links = {
   whatsapp: "https://wa.me/5531997777135",
-  linkedin: "https://www.linkedin.com/in/victor-paula",
+  linkedin: "https://www.linkedin.com/in/victor-reis-paula",
   github: "https://github.com/VCTRPL",
   instagram: "https://www.instagram.com/victor3rp/",
   email: "victorreis200813@gmail.com",
